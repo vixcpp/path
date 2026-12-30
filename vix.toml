@@ -48,3 +48,35 @@ compile = { private = { assertions = true } }
 name = "path-test"
 target = "path-test"
 timeout-ms = 10000
+
+[[targets]]
+name = "filename-example"
+kind = "executable"
+default-build = false
+output-name = "path_filename"
+sources = ["examples/filename.cpp"]
+uses = { private = ["path"] }
+
+[[targets]]
+name = "join-example"
+kind = "executable"
+default-build = false
+output-name = "path_join"
+sources = ["examples/join.cpp"]
+uses = { private = ["path"] }
+
+[[targets]]
+name = "normalize-example"
+kind = "executable"
+default-build = false
+output-name = "path_normalize"
+sources = ["examples/normalize.cpp"]
+uses = { private = ["path"] }
+
+[[targets]]
+name = "relative-example"
+kind = "executable"
+default-build = false
+output-name = "path_relative"
+sources = ["examples/relative.cpp"]
+uses = { private = ["path"] }
