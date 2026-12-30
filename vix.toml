@@ -1,0 +1,50 @@
+format = 2
+
+[project]
+name = "vix-path"
+cxx-standard = "c++20"
+
+[[targets]]
+name = "path"
+kind = "static"
+output-name = "vix_path"
+sources = [
+    "src/Absolute.cpp",
+    "src/Basename.cpp",
+    "src/Dirname.cpp",
+    "src/Extension.cpp",
+    "src/Filename.cpp",
+    "src/HasExtension.cpp",
+    "src/IsAbsolute.cpp",
+    "src/IsRelative.cpp",
+    "src/Join.cpp",
+    "src/LexicallyNormal.cpp",
+    "src/LexicallyProximate.cpp",
+    "src/LexicallyRelative.cpp",
+    "src/Normalize.cpp",
+    "src/Parent.cpp",
+    "src/Relative.cpp",
+    "src/ReplaceExtension.cpp",
+    "src/Separator.cpp",
+    "src/Split.cpp",
+    "src/Stem.cpp",
+]
+includes = { public = ["include"] }
+
+[[targets.local-uses]]
+member = "error"
+target = "error"
+visibility = "public"
+
+[[targets]]
+name = "path-test"
+kind = "executable"
+default-build = false
+sources = ["test/path_test.cpp"]
+uses = { private = ["path"] }
+compile = { private = { assertions = true } }
+
+[[tests]]
+name = "path-test"
+target = "path-test"
+timeout-ms = 10000
